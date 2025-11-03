@@ -151,9 +151,6 @@ def get_uris(settings):
                     '%s is not a valid zodbconn identifier' % k)
             named.append((name, v))
     primary = settings.get('zodbconn.uri')
-    if primary is None and named:
-        raise ConfigurationError(
-            'Must have primary zodbconn.uri in settings containing named uris')
     if primary:
         yield '', primary
         for name, uri in named:
