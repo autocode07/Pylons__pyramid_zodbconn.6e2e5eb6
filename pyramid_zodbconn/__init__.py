@@ -116,7 +116,7 @@ class TransferLog(object):
                     return
             loads_after, stores_after = event.conn.getTransferCounts()
             loads = loads_after - info['loads']
-            stores = stores_after - info['stores']
+            stores = info['stores'] - stores_after
             request_method = event.request.method
             url = event.request.path_qs
             ts = datetime.datetime.fromtimestamp(now).strftime(
