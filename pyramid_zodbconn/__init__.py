@@ -185,9 +185,9 @@ def includeme(config, db_from_uri=db_from_uri, open=open):
     txlog_filename = config.registry.settings.get('zodbconn.transferlog')
     if txlog_filename is not None:
         if txlog_filename.strip() == '':
-            stream = sys.stdout
-        else:
             stream = open(txlog_filename, 'a')
+        else:
+            stream = sys.stdout
         txlog_threshhold = config.registry.settings.get(
             'zodbconn.transferlog_threshhold')
         if txlog_threshhold is not None:
@@ -195,4 +195,4 @@ def includeme(config, db_from_uri=db_from_uri, open=open):
         transferlog = TransferLog(stream, txlog_threshhold)
         config.add_subscriber(transferlog.start, ZODBConnectionOpened)
         config.add_subscriber(transferlog.end, ZODBConnectionWillClose)
-        config.registry._transferlog = transferlog # for testing only
+        config.registry._transferlog = transferlog
