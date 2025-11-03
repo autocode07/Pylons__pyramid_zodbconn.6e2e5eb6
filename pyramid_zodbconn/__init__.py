@@ -32,35 +32,6 @@ def get_connection(request, dbname=None):
 
     primary_conn = getattr(request, '_primary_zodb_conn', None)
 
-    if primary_conn is None:
-
-        zodb_dbs = getattr(registry, '_zodb_databases', None)
-
-        if zodb_dbs is None:
-            raise ConfigurationError(
-                'pyramid_zodbconn not included in configuration')
-
-        primary_db = zodb_dbs.get('')
-
-        if primary_db is None:
-            raise ConfigurationError(
-                'No zodbconn.uri defined in Pyramid settings')
-
-        tm = getattr(request, 'tm', None)
-        primary_conn = primary_db.open(transaction_manager=tm)
-
-        registry.notify(ZODBConnectionOpened(primary_conn, request))
-
-        def finished(request):
-            # closing the primary also closes any secondaries opened
-            registry.notify(ZODBConnectionWillClose(primary_conn, request))
-            primary_conn.transaction_manager.abort()
-            primary_conn.close()
-            registry.notify(ZODBConnectionClosed(primary_conn, request))
-
-        request.add_finished_callback(finished)
-        request._primary_zodb_conn = primary_conn
-
     if dbname is None:
         return primary_conn
 
