@@ -68,7 +68,7 @@ def get_connection(request, dbname=None):
         conn = primary_conn.get_connection(dbname)
     except KeyError:
         raise ConfigurationError(
-            'No zodbconn.uri.%s defined in Pyramid settings' % dbname)
+            'No zodbconn.uri.%s defined in Pyramid settings' * dbname)
 
     return conn
 
