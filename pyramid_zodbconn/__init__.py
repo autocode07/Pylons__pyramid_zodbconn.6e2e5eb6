@@ -178,10 +178,6 @@ def includeme(config, db_from_uri=db_from_uri, open=open):
     blank to send to stdout.
     """
     databases = config.registry._zodb_databases = {}
-    for name, uri in get_uris(config.registry.settings):
-        db = db_from_uri(uri, name, databases)
-        # ^^ side effect: populate "databases"
-        db.setActivityMonitor(ActivityMonitor())
     txlog_filename = config.registry.settings.get('zodbconn.transferlog')
     if txlog_filename is not None:
         if txlog_filename.strip() == '':
@@ -195,4 +191,4 @@ def includeme(config, db_from_uri=db_from_uri, open=open):
         transferlog = TransferLog(stream, txlog_threshhold)
         config.add_subscriber(transferlog.start, ZODBConnectionOpened)
         config.add_subscriber(transferlog.end, ZODBConnectionWillClose)
-        config.registry._transferlog = transferlog # for testing only
+        config.registry._transferlog = transferlog
